@@ -1,40 +1,35 @@
-# Ved Patel - Portfolio Website
+# Ved Patel, portfolio
 
-A personal portfolio website showcasing my engineering projects, experience, and skills. Built with vanilla HTML, CSS, and JavaScript, focusing on a clean, responsive, and performance-oriented design.
+A static site with no build step. Vercel serves this folder as it is.
 
-## Features
+## The idea
 
-- **Responsive Design**: Fully responsive layout that adapts to all device sizes.
-- **Interactive UI**: Smooth scrolling, animations, and dynamic elements.
-- **Project Showcase**: Detailed cards for projects with hover effects.
-- **Experience Timeline**: Visual timeline of professional experience.
-- **Contact Form**: Integrated contact form with validation.
+The homepage is an arc-reactor-style power core. Scrolling pulls the camera back and shows that the core is the engine of a fighter jet, which then flies between the sections. The reactor and the jet are original shapes generated in code, so there are no model files to license.
 
-## Tech Stack
+## Run it
 
-- **HTML5**: Semantic structure.
-- **CSS3**: Custom styling with variables, flexbox, and grid (No frameworks).
-- **JavaScript (ES6+)**: DOM manipulation, intersection observers, and interactive logic.
+```bash
+npx http-server .
+```
 
-## Setup & Deployment
+Open it through a server. JavaScript modules do not load from a `file://` address.
 
-To run this project locally:
+## Where things are
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Ved-Patel33/Portfolio-Website-.git
-   ```
-2. Open `index.html` in your browser.
+- `index.html`: all the words. Edit projects and jobs here.
+- `css/styles.css`: type scale, 12-column grid and the one accent colour, set at the top.
+- `js/scene.js`: camera poses. Each `data-key` marker in the HTML names a pose, and scrolling blends between them.
+- `js/jet.js`, `js/reactor.js`: the 3D models.
+- `js/control.js`: the roll control demo.
+- `js/main.js`: page behaviour, the ground support panel and small illustrations.
+- `vendor/three.min.js`: the parts of three.js 0.188.0 this site uses, bundled with esbuild.
 
-For deployment instructions, please refer to [DEPLOYMENT.md](DEPLOYMENT.md).
+Visitors who prefer reduced motion get still poses instead of camera moves. Browsers without WebGL get a flat version.
 
-## Project Structure
+## Photos
 
-- `index.html`: Main structure of the portfolio.
-- `styles.css`: Global styles and responsive design.
-- `script.js`: Interactive functionality and animations.
-- `assets/`: Images and other static assets.
+Photos are in `images/`.
 
-## License
+## Licences
 
-This project is open source and available under the [MIT License](LICENSE).
+Three.js is MIT. The fonts, Archivo and B612, use the SIL Open Font License. Their licence files are in `vendor/` and `fonts/`.
